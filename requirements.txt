@@ -1,3 +1,4 @@
 PyQt6
 pdfplumber
 PyMuPDF
+Send2Trash

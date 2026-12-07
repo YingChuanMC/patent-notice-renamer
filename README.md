@@ -1,13 +1,14 @@
 # 专利通知书与证书批量重命名工具
 
-提供专利通知书和专利证书两款批量整理工具，均包含 Python 源码与 Windows EXE 下载。
+提供专利通知书和专利证书两款批量整理工具，均包含 Python 源码与 Windows EXE 下载；另附处理完成后可配套使用的文件清理脚本。
 
 | 工具 | 输入文件 | 主要操作 | 源码 |
 | --- | --- | --- | --- |
 | 通知书版 | 文件夹内的 PDF | 提取通知书信息，按模板重命名原 PDF | [patent_notice_renamer.py](patent_notice_renamer.py) |
 | 证书版 | 内含 XML 和 PDF 的 ZIP | 提取证书信息，将 PDF 按模板另存到同一文件夹 | [patent_certificate_renamer.py](patent_certificate_renamer.py) |
+| 配套清理脚本 | 指定目录及其子目录 | 将小写 `.zip`、`.xml` 文件及 `QIANMINGWJ` 文件夹移入回收站 | [cleanup_patent_downloads.py](cleanup_patent_downloads.py) |
 
-通知书版说明见下文；证书版的输入格式、占位符与操作步骤见 [证书版使用说明](docs/certificate-renamer.md)。
+通知书版说明见下文；证书版的输入格式、占位符与操作步骤见 [证书版使用说明](docs/certificate-renamer.md)。清理脚本的目录设置与执行顺序见 [配套清理说明](docs/cleanup-patent-downloads.md)。
 
 ## Windows EXE 下载
 
@@ -32,7 +33,7 @@
 
 建议使用 Python 3.10 或更高版本，且运行环境能够显示桌面窗口。
 
-安装两款工具使用的第三方依赖：
+安装两款工具及配套脚本使用的第三方依赖：
 
 ```bash
 python -m pip install -r requirements.txt
@@ -93,13 +94,28 @@ python patent_certificate_renamer.py
 - 当前批次遇到异常会停止，已完成的重命名会保留。
 - 设置保存在运行目录的 `saved_settings.json` 中。
 
+## 配套清理脚本（可选）
+
+先完成证书 PDF 提取或通知书重命名，并核对输出，再按需运行清理脚本。证书版需要 ZIP 内的 XML 与 PDF，处理前不要先清理输入文件。
+
+运行前，打开 `cleanup_patent_downloads.py`，将 `folder_path = r"D:\下载"` 改为实际需要清理的专利工作目录；脚本会递归处理该目录及其所有子目录，直接运行即开始清理。
+
+```bash
+python cleanup_patent_downloads.py
+```
+
+清理范围为后缀是小写 `.zip`、`.xml` 的文件，以及名称完全等于 `QIANMINGWJ` 的文件夹及其全部内容，使用 Send2Trash 移入系统回收站。详细行为见 [配套清理说明](docs/cleanup-patent-downloads.md)。
+
 ## 源码与验证情况
 
 两款主程序均保留上传版本的代码内容，仅将文件名整理为便于运行的英文名。原始文件名：
 
 - 通知书版：`6. 专利通知书批量重命名工具 来自：桜川川.py`
 - 证书版：`5. 专利证书批量重命名工具 来自：桜川川.py`
+- 配套清理脚本：`1. 将zip、xml、签名文件夹移动到回收站.py`（内容原样保留，仅整理文件名）
 
 发布整理时已检查两款源码的 Python 语法。通知书版使用虚构文本核对了字段解析与命名示例；证书版使用虚构 ZIP、XML 和 PDF 验证了字段提取、PDF 命名另存、原 ZIP 保留及输出 PDF 内容一致。本次未实测桌面界面、真实业务文件和 Windows EXE。
+
+配套清理脚本已通过 Python 语法检查，本次未实际执行回收站清理。
 
 遇到无法识别的文书，可以提供去除个人及业务信息的字段写法或示例，便于后续调整匹配规则。

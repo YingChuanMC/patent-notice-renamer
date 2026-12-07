@@ -4,6 +4,17 @@
 
 平时整理专利通知书，经常需要逐份打开 PDF，查看申请号、通知书类型和名称，再手动改名。这个工具把这些重复步骤集中到一个窗口中，适合处理格式相对固定的电子通知书。
 
+## Windows EXE 下载
+
+已打包的 Windows 可执行文件已发布到 [Releases 下载页](https://github.com/YingChuanMC/patent-notice-renamer/releases/tag/windows-2026-12-07)。
+
+| 工具 | 下载 | 文件大小 |
+| --- | --- | --- |
+| 专利通知书批量重命名工具 | [通知书版 EXE](https://github.com/YingChuanMC/patent-notice-renamer/releases/download/windows-2026-12-07/patent-notice-renamer-windows.exe) | 87.46 MiB |
+| 专利证书批量重命名工具 | [证书版 EXE](https://github.com/YingChuanMC/patent-notice-renamer/releases/download/windows-2026-12-07/patent-certificate-renamer-windows.exe) | 126.71 MiB |
+
+两个附件均保留原文件内容，仅整理下载文件名；完整原始文件名和 SHA-256 校验值见发布说明。当前仓库包含通知书版源码，证书版暂只提供 EXE；下文功能说明和源码运行步骤对应通知书版。
+
 ## 功能
 
 - 批量处理所选文件夹内的 `.pdf` 文件。

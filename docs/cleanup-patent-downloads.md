@@ -1,8 +1,14 @@
-# 专利文件配套清理脚本
+# 专利文件配套清理工具（1.0）
 
 `cleanup_patent_downloads.py` 用于专利文书整理完成后的可选清理：将指定目录中的 ZIP、XML 和签名文件夹移入系统回收站。
 
-这是独立的 Python 脚本，需要手动设置目录并运行；通知书版和证书版不会自动调用它。
+提供 Python 源码与 Windows EXE，发布版本统一为 **1.0**；通知书版和证书版不会自动调用此清理工具。
+
+## Windows EXE 下载（1.0）
+
+从 [Releases 下载页](https://github.com/YingChuanMC/patent-notice-renamer/releases/tag/v1.0) 下载 `cleanup-patent-downloads-v1.0-windows.exe`，文件大小为 6,572,574 字节。
+
+EXE 按上传原件发布，本次未运行或核验其中的目录配置。修改 `.py` 中的 `folder_path` 只影响源码版，不会改变 EXE 的内置配置；需要自定义并确认清理路径时，请使用下文源码方式。
 
 ## 配套使用顺序
 
@@ -62,4 +68,4 @@ python -m pip install Send2Trash
 
 原始附件为 `1. 将zip、xml、签名文件夹移动到回收站.py`，当前文件只整理了名称，代码内容保持原样。
 
-本次仅完成 Python 语法检查和代码行为核对，没有实际执行回收站清理；没有为此脚本重新打包 EXE。
+源码已完成 Python 语法检查和代码行为核对，没有实际执行回收站清理。清理工具 EXE 已按上传原件提供，发布版本标为 1.0，未重新编译、运行或修改其内部版本信息。

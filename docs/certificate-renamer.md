@@ -1,4 +1,4 @@
-# 专利证书批量重命名工具
+# 专利证书批量重命名工具（1.0）
 
 读取文件夹内的证书 ZIP 压缩包，从 XML 取得证书字段，从 PDF 文本中提取专利权人，再按模板将 PDF 另存到所选文件夹。原 ZIP 会保留。
 
@@ -13,7 +13,7 @@ python patent_certificate_renamer.py
 
 证书版使用 Tkinter 和 PyMuPDF；Tkinter 需要随 Python 运行环境提供，PyMuPDF 通过依赖文件安装。
 
-Windows 可执行版见 [Releases 下载页](https://github.com/YingChuanMC/patent-notice-renamer/releases/tag/windows-2026-12-07)，选择 `patent-certificate-renamer-windows.exe`。
+当前发布版本为 **1.0**。Windows 可执行版见 [Releases 下载页](https://github.com/YingChuanMC/patent-notice-renamer/releases/tag/v1.0)，选择 `patent-certificate-renamer-v1.0-windows.exe`。
 
 ## 准备输入文件
 

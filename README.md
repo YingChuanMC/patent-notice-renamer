@@ -1,25 +1,26 @@
-# 专利通知书与证书批量重命名工具
+# 专利通知书、证书与配套清理工具（1.0）
 
-提供专利通知书和专利证书两款批量整理工具，均包含 Python 源码与 Windows EXE 下载；另附处理完成后可配套使用的文件清理脚本。
+提供专利通知书、专利证书和配套清理三款工具，均包含 Python 源码与 Windows EXE 下载，发布版本统一为 **1.0**（见 [VERSION](VERSION)）。
 
-| 工具 | 输入文件 | 主要操作 | 源码 |
-| --- | --- | --- | --- |
-| 通知书版 | 文件夹内的 PDF | 提取通知书信息，按模板重命名原 PDF | [patent_notice_renamer.py](patent_notice_renamer.py) |
-| 证书版 | 内含 XML 和 PDF 的 ZIP | 提取证书信息，将 PDF 按模板另存到同一文件夹 | [patent_certificate_renamer.py](patent_certificate_renamer.py) |
-| 配套清理脚本 | 指定目录及其子目录 | 将小写 `.zip`、`.xml` 文件及 `QIANMINGWJ` 文件夹移入回收站 | [cleanup_patent_downloads.py](cleanup_patent_downloads.py) |
+| 工具 | 版本 | 输入文件 | 主要操作 | 源码 |
+| --- | --- | --- | --- | --- |
+| 通知书版 | 1.0 | 文件夹内的 PDF | 提取通知书信息，按模板重命名原 PDF | [patent_notice_renamer.py](patent_notice_renamer.py) |
+| 证书版 | 1.0 | 内含 XML 和 PDF 的 ZIP | 提取证书信息，将 PDF 按模板另存到同一文件夹 | [patent_certificate_renamer.py](patent_certificate_renamer.py) |
+| 配套清理工具 | 1.0 | 指定目录及其子目录 | 将小写 `.zip`、`.xml` 文件及 `QIANMINGWJ` 文件夹移入回收站 | [cleanup_patent_downloads.py](cleanup_patent_downloads.py) |
 
 通知书版说明见下文；证书版的输入格式、占位符与操作步骤见 [证书版使用说明](docs/certificate-renamer.md)。清理脚本的目录设置与执行顺序见 [配套清理说明](docs/cleanup-patent-downloads.md)。
 
-## Windows EXE 下载
+## Windows EXE 下载（1.0）
 
-已打包的 Windows 可执行文件已发布到 [Releases 下载页](https://github.com/YingChuanMC/patent-notice-renamer/releases/tag/windows-2026-12-07)。
+三款工具均已提供 **1.0** 版下载，发布标签为 `v1.0`：[Releases 下载页](https://github.com/YingChuanMC/patent-notice-renamer/releases/tag/v1.0)。
 
-| 工具 | 下载 | 文件大小 |
-| --- | --- | --- |
-| 专利通知书批量重命名工具 | [通知书版 EXE](https://github.com/YingChuanMC/patent-notice-renamer/releases/download/windows-2026-12-07/patent-notice-renamer-windows.exe) | 87.46 MiB |
-| 专利证书批量重命名工具 | [证书版 EXE](https://github.com/YingChuanMC/patent-notice-renamer/releases/download/windows-2026-12-07/patent-certificate-renamer-windows.exe) | 126.71 MiB |
+| 工具 | 版本 | 下载 | 文件大小 |
+| --- | --- | --- | --- |
+| 专利通知书批量重命名工具 | 1.0 | [通知书版 EXE](https://github.com/YingChuanMC/patent-notice-renamer/releases/download/v1.0/patent-notice-renamer-v1.0-windows.exe) | 87.46 MiB |
+| 专利证书批量重命名工具 | 1.0 | [证书版 EXE](https://github.com/YingChuanMC/patent-notice-renamer/releases/download/v1.0/patent-certificate-renamer-v1.0-windows.exe) | 126.71 MiB |
+| ZIP、XML 与签名文件夹清理工具 | 1.0 | [配套清理 EXE](https://github.com/YingChuanMC/patent-notice-renamer/releases/download/v1.0/cleanup-patent-downloads-v1.0-windows.exe) | 6.27 MiB |
 
-两个附件均保留原文件内容，仅整理下载文件名；完整原始文件名和 SHA-256 校验值见发布说明。当前仓库同时提供两款工具的源码；证书版的具体用法见 [证书版使用说明](docs/certificate-renamer.md)。
+三份附件均保留上传原件的文件内容，仅将发布版本和下载文件名统一标为 1.0；没有重新编译或修改 EXE 的内部版本信息。原始文件名和 SHA-256 校验值见发布说明。证书版用法见 [证书版使用说明](docs/certificate-renamer.md)，清理工具用法见 [配套清理说明](docs/cleanup-patent-downloads.md)。
 
 ## 通知书版功能
 
@@ -94,11 +95,13 @@ python patent_certificate_renamer.py
 - 当前批次遇到异常会停止，已完成的重命名会保留。
 - 设置保存在运行目录的 `saved_settings.json` 中。
 
-## 配套清理脚本（可选）
+## 配套清理工具（1.0，可选）
 
 先完成证书 PDF 提取或通知书重命名，并核对输出，再按需运行清理脚本。证书版需要 ZIP 内的 XML 与 PDF，处理前不要先清理输入文件。
 
-运行前，打开 `cleanup_patent_downloads.py`，将 `folder_path = r"D:\下载"` 改为实际需要清理的专利工作目录；脚本会递归处理该目录及其所有子目录，直接运行即开始清理。
+可从上方下载清理工具 EXE；本次未运行或核验其内置目录配置。需要自定义并确认清理目录时，可使用源码版，修改 `.py` 中的路径不会改变 EXE 的内置配置。
+
+源码运行前，打开 `cleanup_patent_downloads.py`，将 `folder_path = r"D:\下载"` 改为实际需要清理的专利工作目录；脚本会递归处理该目录及其所有子目录，直接运行即开始清理。
 
 ```bash
 python cleanup_patent_downloads.py

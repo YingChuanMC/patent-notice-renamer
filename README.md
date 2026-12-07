@@ -1,8 +1,13 @@
-# 专利通知书批量重命名工具
+# 专利通知书与证书批量重命名工具
 
-从专利通知书 PDF 中提取信息，按自定义规则批量整理文件名。使用 Python、PyQt6 和 pdfplumber 编写，提供图形界面。
+提供专利通知书和专利证书两款批量整理工具，均包含 Python 源码与 Windows EXE 下载。
 
-平时整理专利通知书，经常需要逐份打开 PDF，查看申请号、通知书类型和名称，再手动改名。这个工具把这些重复步骤集中到一个窗口中，适合处理格式相对固定的电子通知书。
+| 工具 | 输入文件 | 主要操作 | 源码 |
+| --- | --- | --- | --- |
+| 通知书版 | 文件夹内的 PDF | 提取通知书信息，按模板重命名原 PDF | [patent_notice_renamer.py](patent_notice_renamer.py) |
+| 证书版 | 内含 XML 和 PDF 的 ZIP | 提取证书信息，将 PDF 按模板另存到同一文件夹 | [patent_certificate_renamer.py](patent_certificate_renamer.py) |
+
+通知书版说明见下文；证书版的输入格式、占位符与操作步骤见 [证书版使用说明](docs/certificate-renamer.md)。
 
 ## Windows EXE 下载
 
@@ -13,9 +18,9 @@
 | 专利通知书批量重命名工具 | [通知书版 EXE](https://github.com/YingChuanMC/patent-notice-renamer/releases/download/windows-2026-12-07/patent-notice-renamer-windows.exe) | 87.46 MiB |
 | 专利证书批量重命名工具 | [证书版 EXE](https://github.com/YingChuanMC/patent-notice-renamer/releases/download/windows-2026-12-07/patent-certificate-renamer-windows.exe) | 126.71 MiB |
 
-两个附件均保留原文件内容，仅整理下载文件名；完整原始文件名和 SHA-256 校验值见发布说明。当前仓库包含通知书版源码，证书版暂只提供 EXE；下文功能说明和源码运行步骤对应通知书版。
+两个附件均保留原文件内容，仅整理下载文件名；完整原始文件名和 SHA-256 校验值见发布说明。当前仓库同时提供两款工具的源码；证书版的具体用法见 [证书版使用说明](docs/certificate-renamer.md)。
 
-## 功能
+## 通知书版功能
 
 - 批量处理所选文件夹内的 `.pdf` 文件。
 - 提取申请号或专利号、通知书类型、发明创造名称、申请人或专利权人、发文序号。
@@ -27,12 +32,27 @@
 
 建议使用 Python 3.10 或更高版本，且运行环境能够显示桌面窗口。
 
+安装两款工具使用的第三方依赖：
+
 ```bash
 python -m pip install -r requirements.txt
+```
+
+启动通知书版：
+
+```bash
 python patent_notice_renamer.py
 ```
 
-## 使用方法
+启动证书版：
+
+```bash
+python patent_certificate_renamer.py
+```
+
+证书版使用 Tkinter 图形界面和 PyMuPDF（源码中以 `fitz` 导入），运行环境需要包含 Tkinter 桌面支持。
+
+## 通知书版使用方法
 
 1. 将待处理 PDF 复制到一个单独文件夹。
 2. 启动程序，点击“浏览”选择该文件夹。
@@ -64,7 +84,7 @@ python patent_notice_renamer.py
 
 当前代码会去除生成文件名中的所有英文句点，再添加 `.pdf` 后缀，因此申请号中的小数点也会被去除。
 
-## 适用范围与当前限制
+## 通知书版适用范围与当前限制
 
 - 依赖 PDF 自带的文本层，不包含 OCR；纯扫描件、图片型 PDF 不适用。
 - 只处理所选目录第一层、后缀为小写 `.pdf` 的文件，不递归处理子文件夹。
@@ -75,8 +95,11 @@ python patent_notice_renamer.py
 
 ## 源码与验证情况
 
-主程序保留上传版本的代码内容，原始文件名为 `6. 专利通知书批量重命名工具 来自：桜川川.py`，此处仅将文件名整理为便于运行的英文名。
+两款主程序均保留上传版本的代码内容，仅将文件名整理为便于运行的英文名。原始文件名：
 
-发布整理时已检查 Python 语法，并使用虚构文本核对字段解析与命名示例；尚未在本次环境中实测桌面界面和真实通知书 PDF 的完整流程。
+- 通知书版：`6. 专利通知书批量重命名工具 来自：桜川川.py`
+- 证书版：`5. 专利证书批量重命名工具 来自：桜川川.py`
+
+发布整理时已检查两款源码的 Python 语法。通知书版使用虚构文本核对了字段解析与命名示例；证书版使用虚构 ZIP、XML 和 PDF 验证了字段提取、PDF 命名另存、原 ZIP 保留及输出 PDF 内容一致。本次未实测桌面界面、真实业务文件和 Windows EXE。
 
 遇到无法识别的文书，可以提供去除个人及业务信息的字段写法或示例，便于后续调整匹配规则。

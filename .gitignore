@@ -8,3 +8,4 @@ dist/
 *.log
 saved_settings.json
 *.pdf
+settings.txt
